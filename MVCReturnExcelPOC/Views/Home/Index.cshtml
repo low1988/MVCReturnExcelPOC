@@ -1,0 +1,609 @@
+﻿@{
+    ViewBag.Title = "Home Page";
+}
+
+@Html.AntiForgeryToken()
+
+<main>
+    <section class="row" aria-labelledby="aspnetTitle">
+        <h1 id="title">ASP.NET</h1>
+        <p class="lead">ASP.NET is a free web framework for building great Web sites and Web applications using HTML, CSS and JavaScript.</p>
+        <p><a href="https://asp.net" class="btn btn-primary btn-md">Learn more &raquo;</a></p>
+    </section>
+
+    <div class="row">
+        <section class="col-md-4" aria-labelledby="gettingStartedTitle">
+            <h2 id="gettingStartedTitle">Excel Template Download</h2>
+            <p>
+                Download a sample Excel template with sample data and formulas.
+                This demonstrates the Excel read/write functionality using ClosedXML.
+            </p>
+            <p>
+                <button id="downloadTemplateBtn" class="btn btn-primary btn-md">
+                    <i class="fas fa-download"></i> Download Template
+                </button>
+            </p>
+        </section>
+        <section class="col-md-4" aria-labelledby="uploadTitle">
+            <h2 id="uploadTitle">Upload Excel File</h2>
+            <p>Upload an Excel file to validate employee data. The system will check Name, Email, Age, and Department fields.</p>
+            <div class="upload-section">
+                <input type="file" id="excelFile" accept=".xlsx" class="form-control mb-2" />
+                <button id="uploadBtn" class="btn btn-success btn-md" disabled>
+                    <i class="fas fa-upload"></i> Upload & Validate
+                </button>
+            </div>
+            <div id="uploadResult" class="mt-3" style="display: none;">
+                <div id="resultMessage" class="alert"></div>
+                <div id="errorFileSection" style="display: none;">
+                    <a id="downloadErrorBtn" class="btn btn-warning btn-sm" href="#" download>
+                        <i class="fas fa-download"></i> Download Error Report
+                    </a>
+                </div>
+            </div>
+        </section>
+        <section class="col-md-4" aria-labelledby="testTitle">
+            <h2 id="testTitle">Test CSV Functionality</h2>
+            <p>Test the CSV upload and storage functionality for DataFeeBands and Invoices.</p>
+            <p>
+                <button id="testCsvBtn" class="btn btn-info btn-md">
+                    <i class="fas fa-vial"></i> Test CSV Status
+                </button>
+            </p>
+            <div id="testResult" class="mt-3" style="display: none;">
+                <div id="testMessage" class="alert"></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- CSV Upload Section -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <h2>CSV File Upload & Storage</h2>
+            <p>Upload CSV files for DataFeeBands and Invoices. Files will be parsed, stored in memory, and can be retrieved as structured data.</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- DataFeeBands Upload -->
+        <section class="col-md-6" aria-labelledby="dataFeeBandsTitle">
+            <div class="card">
+                <div class="card-header">
+                    <h3 id="dataFeeBandsTitle">DataFeeBands CSV Upload</h3>
+                </div>
+                <div class="card-body">
+                    <p>Upload a DataFeeBands CSV file. The system will parse and store the data in memory with JSON serialization.</p>
+                    <div class="upload-section">
+                        <input type="file" id="dataFeeBandsFile" accept=".csv" class="form-control mb-2" />
+                        <button id="uploadDataFeeBandsBtn" class="btn btn-primary btn-md" disabled>
+                            <i class="fas fa-upload"></i> Upload DataFeeBands CSV
+                        </button>
+                    </div>
+                    <div id="dataFeeBandsResult" class="mt-3" style="display: none;">
+                        <div id="dataFeeBandsMessage" class="alert"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Invoices Upload -->
+        <section class="col-md-6" aria-labelledby="invoicesTitle">
+            <div class="card">
+                <div class="card-header">
+                    <h3 id="invoicesTitle">Invoices CSV Upload</h3>
+                </div>
+                <div class="card-body">
+                    <p>Upload an Invoices CSV file. The system will parse and store the data in memory with JSON serialization.</p>
+                    <div class="upload-section">
+                        <input type="file" id="invoicesFile" accept=".csv" class="form-control mb-2" />
+                        <button id="uploadInvoicesBtn" class="btn btn-primary btn-md" disabled>
+                            <i class="fas fa-upload"></i> Upload Invoices CSV
+                        </button>
+                    </div>
+                    <div id="invoicesResult" class="mt-3" style="display: none;">
+                        <div id="invoicesMessage" class="alert"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Data Retrieval Section -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <h2>Retrieve Stored Data</h2>
+            <p>Retrieve and view the stored CSV data from memory. You can view all records or specific records by ID.</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- DataFeeBands Retrieval -->
+        <section class="col-md-6" aria-labelledby="retrieveDataFeeBandsTitle">
+            <div class="card">
+                <div class="card-header">
+                    <h3 id="retrieveDataFeeBandsTitle">Retrieve DataFeeBands</h3>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label for="dataFeeBandsId" class="form-label">Record ID (optional):</label>
+                        <input type="number" id="dataFeeBandsId" class="form-control" placeholder="Leave empty for all records" />
+                    </div>
+                    <button id="retrieveDataFeeBandsBtn" class="btn btn-success btn-md">
+                        <i class="fas fa-download"></i> Retrieve DataFeeBands
+                    </button>
+                    <div id="dataFeeBandsRetrieveResult" class="mt-3" style="display: none;">
+                        <div id="dataFeeBandsRetrieveMessage" class="alert"></div>
+                        <div id="dataFeeBandsData" class="mt-3" style="display: none;">
+                            <h5>Retrieved Data:</h5>
+                            <pre id="dataFeeBandsJsonData" class="bg-light p-3" style="max-height: 300px; overflow-y: auto;"></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Invoices Retrieval -->
+        <section class="col-md-6" aria-labelledby="retrieveInvoicesTitle">
+            <div class="card">
+                <div class="card-header">
+                    <h3 id="retrieveInvoicesTitle">Retrieve Invoices</h3>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label for="invoicesId" class="form-label">Record ID (optional):</label>
+                        <input type="number" id="invoicesId" class="form-control" placeholder="Leave empty for all records" />
+                    </div>
+                    <button id="retrieveInvoicesBtn" class="btn btn-success btn-md">
+                        <i class="fas fa-download"></i> Retrieve Invoices
+                    </button>
+                    <div id="invoicesRetrieveResult" class="mt-3" style="display: none;">
+                        <div id="invoicesRetrieveMessage" class="alert"></div>
+                        <div id="invoicesData" class="mt-3" style="display: none;">
+                            <h5>Retrieved Data:</h5>
+                            <pre id="invoicesJsonData" class="bg-light p-3" style="max-height: 300px; overflow-y: auto;"></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            // Download Template functionality
+            $('#downloadTemplateBtn').click(function () {
+                // Show loading state
+                var $btn = $(this);
+                var originalText = $btn.html();
+                $btn.html('<i class="fas fa-spinner fa-spin"></i> Downloading...');
+                $btn.prop('disabled', true);
+
+                // Create a temporary form to trigger download
+                var form = $('<form>', {
+                    'method': 'POST',
+                    'action': '@Url.Action("DownloadTemplate", "Home")'
+                });
+
+                // Add anti-forgery token if available
+                var token = $('input[name="__RequestVerificationToken"]').val();
+                if (token) {
+                    form.append($('<input>', {
+                        'type': 'hidden',
+                        'name': '__RequestVerificationToken',
+                        'value': token
+                    }));
+                }
+
+                // Append form to body and submit
+                $('body').append(form);
+                form.submit();
+                form.remove();
+
+                // Reset button state after a short delay
+                setTimeout(function () {
+                    $btn.html(originalText);
+                    $btn.prop('disabled', false);
+                }, 2000);
+            });
+
+            // File input change handler
+            $('#excelFile').change(function () {
+                var file = this.files[0];
+                if (file) {
+                    $('#uploadBtn').prop('disabled', false);
+                    $('#uploadResult').hide();
+                } else {
+                    $('#uploadBtn').prop('disabled', true);
+                }
+            });
+
+            // Upload functionality
+            $('#uploadBtn').click(function () {
+                var fileInput = $('#excelFile')[0];
+                var file = fileInput.files[0];
+
+                if (!file) {
+                    alert('Please select a file to upload.');
+                    return;
+                }
+
+                // Show loading state
+                var $btn = $(this);
+                var originalText = $btn.html();
+                $btn.html('<i class="fas fa-spinner fa-spin"></i> Processing...');
+                $btn.prop('disabled', true);
+
+                // Create FormData for file upload
+                var formData = new FormData();
+                formData.append('file', file);
+
+                // Add anti-forgery token
+                var token = $('input[name="__RequestVerificationToken"]').val();
+                if (token) {
+                    formData.append('__RequestVerificationToken', token);
+                }
+
+                // Make AJAX call
+                $.ajax({
+                    url: '@Url.Action("UploadExcel", "Home")',
+                    type: 'POST',
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    success: function (response) {
+                        displayUploadResult(response);
+                    },
+                    error: function (xhr, status, error) {
+                        displayUploadResult({
+                            success: false,
+                            message: 'Error uploading file: ' + error
+                        });
+                    },
+                    complete: function () {
+                        // Reset button state
+                        $btn.html(originalText);
+                        $btn.prop('disabled', false);
+                    }
+                });
+            });
+
+            function displayUploadResult(result) {
+                var $resultDiv = $('#uploadResult');
+                var $messageDiv = $('#resultMessage');
+                var $errorSection = $('#errorFileSection');
+                var $downloadBtn = $('#downloadErrorBtn');
+
+                // Show result section
+                $resultDiv.show();
+
+                // Set message
+                if (result.Success) {
+                    $messageDiv.removeClass('alert-danger').addClass('alert-success');
+                } else {
+                    $messageDiv.removeClass('alert-success').addClass('alert-danger');
+                }
+                $messageDiv.text(result.Message);
+
+                // Handle error file download
+                if (result.Success && result.HasErrors && result.ErrorFileUrl) {
+                    // Set the download link directly to the server URL
+                    $downloadBtn.attr('href', result.ErrorFileUrl);
+                    $downloadBtn.attr('download', result.ErrorFileName);
+                    $errorSection.show();
+                } else {
+                    $errorSection.hide();
+                }
+            }
+
+            // Test CSV Functionality
+            $('#testCsvBtn').click(function () {
+                var $btn = $(this);
+                var originalText = $btn.html();
+                $btn.html('<i class="fas fa-spinner fa-spin"></i> Testing...');
+                $btn.prop('disabled', true);
+
+                $.ajax({
+                    url: '@Url.Action("TestCsvFunctionality", "Home")',
+                    type: 'GET',
+                    success: function (response) {
+                        displayTestResult(response);
+                    },
+                    error: function (xhr, status, error) {
+                        displayTestResult({
+                            Success: false,
+                            Message: 'Error testing CSV functionality: ' + error
+                        });
+                    },
+                    complete: function () {
+                        $btn.html(originalText);
+                        $btn.prop('disabled', false);
+                    }
+                });
+            });
+
+            function displayTestResult(result) {
+                var $resultDiv = $('#testResult');
+                var $messageDiv = $('#testMessage');
+
+                $resultDiv.show();
+
+                if (result.Success) {
+                    $messageDiv.removeClass('alert-danger').addClass('alert-success');
+                } else {
+                    $messageDiv.removeClass('alert-success').addClass('alert-danger');
+                }
+
+                var message = result.Message || 'Test completed';
+                if (result.CurrentStorage) {
+                    message += '\n\nStorage Status:\n';
+                    message += 'DataFeeBands Records: ' + result.CurrentStorage.DataFeeBandsCount + '\n';
+                    message += 'Invoices Records: ' + result.CurrentStorage.InvoicesCount + '\n';
+                    if (result.CurrentStorage.DataFeeBandsIds && result.CurrentStorage.DataFeeBandsIds.length > 0) {
+                        message += 'DataFeeBands IDs: ' + result.CurrentStorage.DataFeeBandsIds.join(', ') + '\n';
+                    }
+                    if (result.CurrentStorage.InvoicesIds && result.CurrentStorage.InvoicesIds.length > 0) {
+                        message += 'Invoices IDs: ' + result.CurrentStorage.InvoicesIds.join(', ') + '\n';
+                    }
+                }
+
+                $messageDiv.text(message);
+            }
+
+            // DataFeeBands Upload
+            $('#dataFeeBandsFile').change(function () {
+                var file = this.files[0];
+                if (file) {
+                    $('#uploadDataFeeBandsBtn').prop('disabled', false);
+                    $('#dataFeeBandsResult').hide();
+                } else {
+                    $('#uploadDataFeeBandsBtn').prop('disabled', true);
+                }
+            });
+
+            $('#uploadDataFeeBandsBtn').click(function () {
+                var fileInput = $('#dataFeeBandsFile')[0];
+                var file = fileInput.files[0];
+
+                if (!file) {
+                    alert('Please select a CSV file to upload.');
+                    return;
+                }
+
+                var $btn = $(this);
+                var originalText = $btn.html();
+                $btn.html('<i class="fas fa-spinner fa-spin"></i> Processing...');
+                $btn.prop('disabled', true);
+
+                var formData = new FormData();
+                formData.append('file', file);
+
+                var token = $('input[name="__RequestVerificationToken"]').val();
+                if (token) {
+                    formData.append('__RequestVerificationToken', token);
+                }
+
+                $.ajax({
+                    url: '@Url.Action("UploadDataFeeBands", "Home")',
+                    type: 'POST',
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    success: function (response) {
+                        displayDataFeeBandsResult(response);
+                    },
+                    error: function (xhr, status, error) {
+                        displayDataFeeBandsResult({
+                            Success: false,
+                            Message: 'Error uploading DataFeeBands file: ' + error
+                        });
+                    },
+                    complete: function () {
+                        $btn.html(originalText);
+                        $btn.prop('disabled', false);
+                    }
+                });
+            });
+
+            function displayDataFeeBandsResult(result) {
+                var $resultDiv = $('#dataFeeBandsResult');
+                var $messageDiv = $('#dataFeeBandsMessage');
+
+                $resultDiv.show();
+
+                if (result.Success) {
+                    $messageDiv.removeClass('alert-danger').addClass('alert-success');
+                } else {
+                    $messageDiv.removeClass('alert-success').addClass('alert-danger');
+                }
+                $messageDiv.text(result.Message);
+            }
+
+            // Invoices Upload
+            $('#invoicesFile').change(function () {
+                var file = this.files[0];
+                if (file) {
+                    $('#uploadInvoicesBtn').prop('disabled', false);
+                    $('#invoicesResult').hide();
+                } else {
+                    $('#uploadInvoicesBtn').prop('disabled', true);
+                }
+            });
+
+            $('#uploadInvoicesBtn').click(function () {
+                var fileInput = $('#invoicesFile')[0];
+                var file = fileInput.files[0];
+
+                if (!file) {
+                    alert('Please select a CSV file to upload.');
+                    return;
+                }
+
+                var $btn = $(this);
+                var originalText = $btn.html();
+                $btn.html('<i class="fas fa-spinner fa-spin"></i> Processing...');
+                $btn.prop('disabled', true);
+
+                var formData = new FormData();
+                formData.append('file', file);
+
+                var token = $('input[name="__RequestVerificationToken"]').val();
+                if (token) {
+                    formData.append('__RequestVerificationToken', token);
+                }
+
+                $.ajax({
+                    url: '@Url.Action("UploadInvoices", "Home")',
+                    type: 'POST',
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    success: function (response) {
+                        displayInvoicesResult(response);
+                    },
+                    error: function (xhr, status, error) {
+                        displayInvoicesResult({
+                            Success: false,
+                            Message: 'Error uploading Invoices file: ' + error
+                        });
+                    },
+                    complete: function () {
+                        $btn.html(originalText);
+                        $btn.prop('disabled', false);
+                    }
+                });
+            });
+
+            function displayInvoicesResult(result) {
+                var $resultDiv = $('#invoicesResult');
+                var $messageDiv = $('#invoicesMessage');
+
+                $resultDiv.show();
+
+                if (result.Success) {
+                    $messageDiv.removeClass('alert-danger').addClass('alert-success');
+                } else {
+                    $messageDiv.removeClass('alert-success').addClass('alert-danger');
+                }
+                $messageDiv.text(result.Message);
+            }
+
+            // DataFeeBands Retrieval
+            $('#retrieveDataFeeBandsBtn').click(function () {
+                var $btn = $(this);
+                var originalText = $btn.html();
+                $btn.html('<i class="fas fa-spinner fa-spin"></i> Retrieving...');
+                $btn.prop('disabled', true);
+
+                var id = $('#dataFeeBandsId').val();
+                var url = '@Url.Action("GetDataFeeBandsFromStorage", "Home")';
+                if (id) {
+                    url += '?id=' + encodeURIComponent(id);
+                }
+
+                $.ajax({
+                    url: url,
+                    type: 'GET',
+                    success: function (response) {
+                        displayDataFeeBandsRetrieveResult(response);
+                    },
+                    error: function (xhr, status, error) {
+                        displayDataFeeBandsRetrieveResult({
+                            Success: false,
+                            Message: 'Error retrieving DataFeeBands: ' + error
+                        });
+                    },
+                    complete: function () {
+                        $btn.html(originalText);
+                        $btn.prop('disabled', false);
+                    }
+                });
+            });
+
+            function displayDataFeeBandsRetrieveResult(result) {
+                var $resultDiv = $('#dataFeeBandsRetrieveResult');
+                var $messageDiv = $('#dataFeeBandsRetrieveMessage');
+                var $dataDiv = $('#dataFeeBandsData');
+                var $jsonDiv = $('#dataFeeBandsJsonData');
+
+                $resultDiv.show();
+
+                if (result.Success) {
+                    $messageDiv.removeClass('alert-danger').addClass('alert-success');
+                    $messageDiv.text(result.Message);
+
+                    if (result.JsonData) {
+                        $jsonDiv.text(JSON.stringify(JSON.parse(result.JsonData), null, 2));
+                        $dataDiv.show();
+                    } else if (result.Records) {
+                        $jsonDiv.text(JSON.stringify(result.Records, null, 2));
+                        $dataDiv.show();
+                    }
+                } else {
+                    $messageDiv.removeClass('alert-success').addClass('alert-danger');
+                    $messageDiv.text(result.Message);
+                    $dataDiv.hide();
+                }
+            }
+
+            // Invoices Retrieval
+            $('#retrieveInvoicesBtn').click(function () {
+                var $btn = $(this);
+                var originalText = $btn.html();
+                $btn.html('<i class="fas fa-spinner fa-spin"></i> Retrieving...');
+                $btn.prop('disabled', true);
+
+                var id = $('#invoicesId').val();
+                var url = '@Url.Action("GetInvoicesFromStorage", "Home")';
+                if (id) {
+                    url += '?id=' + encodeURIComponent(id);
+                }
+
+                $.ajax({
+                    url: url,
+                    type: 'GET',
+                    success: function (response) {
+                        displayInvoicesRetrieveResult(response);
+                    },
+                    error: function (xhr, status, error) {
+                        displayInvoicesRetrieveResult({
+                            Success: false,
+                            Message: 'Error retrieving Invoices: ' + error
+                        });
+                    },
+                    complete: function () {
+                        $btn.html(originalText);
+                        $btn.prop('disabled', false);
+                    }
+                });
+            });
+
+            function displayInvoicesRetrieveResult(result) {
+                var $resultDiv = $('#invoicesRetrieveResult');
+                var $messageDiv = $('#invoicesRetrieveMessage');
+                var $dataDiv = $('#invoicesData');
+                var $jsonDiv = $('#invoicesJsonData');
+
+                $resultDiv.show();
+
+                if (result.Success) {
+                    $messageDiv.removeClass('alert-danger').addClass('alert-success');
+                    $messageDiv.text(result.Message);
+
+                    if (result.JsonData) {
+                        $jsonDiv.text(JSON.stringify(JSON.parse(result.JsonData), null, 2));
+                        $dataDiv.show();
+                    } else if (result.Records) {
+                        $jsonDiv.text(JSON.stringify(result.Records, null, 2));
+                        $dataDiv.show();
+                    }
+                } else {
+                    $messageDiv.removeClass('alert-success').addClass('alert-danger');
+                    $messageDiv.text(result.Message);
+                    $dataDiv.hide();
+                }
+            }
+        });
+    </script>
+}
