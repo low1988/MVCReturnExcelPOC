@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 
 namespace MVCReturnExcelPOC.Models
@@ -17,8 +18,8 @@ namespace MVCReturnExcelPOC.Models
         public string PortfolioShortName { get; set; }
         public string ConsType { get; set; }
         public string Status { get; set; }
-        public string BillingStartDate { get; set; }
-        public string BillingEndDate { get; set; }
+        public DateTime BillingStartDate { get; set; }
+        public DateTime BillingEndDate { get; set; }
         public string FeeId { get; set; }
         public string FeeCode { get; set; }
         public string Description { get; set; }
@@ -32,42 +33,42 @@ namespace MVCReturnExcelPOC.Models
         public string FeeTable { get; set; }
         public string InvoiceNarration { get; set; }
         public string FeeVersion { get; set; }
-        public string OnceOnlyFee { get; set; }
-        public string ProRata { get; set; }
+        public bool OnceOnlyFee { get; set; }
+        public bool ProRata { get; set; }
         public string FeeType { get; set; }
         public string ChangeUser { get; set; }
         public string ChangeDate { get; set; }
         public string GstType { get; set; }
         public string DirectDebitNarration { get; set; }
         public string ExcludeOrInclude { get; set; }
-        public string UseSecurityExclusions { get; set; }
-        public string Cash { get; set; }
-        public string AusShares { get; set; }
-        public string InternationalShares { get; set; }
-        public string ManagedFund { get; set; }
-        public string ListedProperty { get; set; }
-        public string DirectProperty { get; set; }
-        public string AustralianFI { get; set; }
-        public string InternationalFI { get; set; }
-        public string TermDeposits { get; set; }
-        public string BankBills { get; set; }
-        public string Options { get; set; }
-        public string Shorts { get; set; }
-        public string Other { get; set; }
-        public string Loans { get; set; }
-        public string TypeASXListed { get; set; }
-        public string TypeUnlisted { get; set; }
-        public string TypePersonal { get; set; }
-        public string TypeService { get; set; }
-        public string TypeOch { get; set; }
-        public string TypeUnknown { get; set; }
-        public string TypeWorldLink { get; set; }
-        public string ManagedFundAsAsset { get; set; }
-        public string DateCreated { get; set; }
+        public bool UseSecurityExclusions { get; set; }
+        public bool Cash { get; set; }
+        public bool AusShares { get; set; }
+        public bool InternationalShares { get; set; }
+        public bool ManagedFund { get; set; }
+        public bool ListedProperty { get; set; }
+        public bool DirectProperty { get; set; }
+        public bool AustralianFI { get; set; }
+        public bool InternationalFI { get; set; }
+        public bool TermDeposits { get; set; }
+        public bool BankBills { get; set; }
+        public bool Options { get; set; }
+        public bool Shorts { get; set; }
+        public bool Other { get; set; }
+        public bool Loans { get; set; }
+        public bool TypeASXListed { get; set; }
+        public bool TypeUnlisted { get; set; }
+        public bool TypePersonal { get; set; }
+        public bool TypeService { get; set; }
+        public bool TypeOch { get; set; }
+        public bool TypeUnknown { get; set; }
+        public bool TypeWorldLink { get; set; }
+        public bool ManagedFundAsAsset { get; set; }
+        public DateTime DateCreated { get; set; }
         public string CreatedBy { get; set; }
-        public string IncludeTDAccrInt { get; set; }
-        public string IncludeBillAccrInt { get; set; }
-        public string FamilyGroupAggregation { get; set; }
+        public bool IncludeTDAccrInt { get; set; }
+        public bool IncludeBillAccrInt { get; set; }
+        public bool FamilyGroupAggregation { get; set; }
         public string OperatorServiceId { get; set; }
         public string OriginatingServiceId { get; set; }
     }

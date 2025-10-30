@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 
 namespace MVCReturnExcelPOC.Models
@@ -19,16 +20,16 @@ namespace MVCReturnExcelPOC.Models
         public string FeeDescription { get; set; }
         public string HoldingsToChargeOn { get; set; }
         public string ClassesSelected { get; set; }
-        public string BalanceUsedForCalculation { get; set; }
-        public string InvoiceAmount { get; set; }
-        public string GST { get; set; }
-        public string TotalAmount { get; set; }
+        public decimal BalanceUsedForCalculation { get; set; }
+        public decimal InvoiceAmount { get; set; }
+        public decimal GST { get; set; }
+        public decimal TotalAmount { get; set; }
         public string PaymentMethod { get; set; }
         public string Adviser { get; set; }
         public string Team { get; set; }
         public string InvoiceNbr { get; set; }
         public string PortfolioCode { get; set; }
         public string PortfolioName { get; set; }
-        public string InvoiceDate { get; set; }
+        public DateTime InvoiceDate { get; set; }
     }
 }

@@ -345,8 +345,8 @@ namespace MVCReturnExcelPOC.Controllers
                                 PortfolioShortName = GetColumnValue(columns, 2),
                                 ConsType = GetColumnValue(columns, 3),
                                 Status = GetColumnValue(columns, 4),
-                                BillingStartDate = GetColumnValue(columns, 5),
-                                BillingEndDate = GetColumnValue(columns, 6),
+                                BillingStartDate = GetDateTimeColumnValue(columns, 5),
+                                BillingEndDate = GetDateTimeColumnValue(columns, 6),
                                 FeeId = GetColumnValue(columns, 7),
                                 FeeCode = GetColumnValue(columns, 8),
                                 Description = GetColumnValue(columns, 9),
@@ -360,42 +360,42 @@ namespace MVCReturnExcelPOC.Controllers
                                 FeeTable = GetColumnValue(columns, 17),
                                 InvoiceNarration = GetColumnValue(columns, 18),
                                 FeeVersion = GetColumnValue(columns, 19),
-                                OnceOnlyFee = GetColumnValue(columns, 20),
-                                ProRata = GetColumnValue(columns, 21),
+                                OnceOnlyFee = GetBoolColumnValue(columns, 20),
+                                ProRata = GetBoolColumnValue(columns, 21),
                                 FeeType = GetColumnValue(columns, 22),
                                 ChangeUser = GetColumnValue(columns, 23),
                                 ChangeDate = GetColumnValue(columns, 24),
                                 GstType = GetColumnValue(columns, 25),
                                 DirectDebitNarration = GetColumnValue(columns, 26),
                                 ExcludeOrInclude = GetColumnValue(columns, 27),
-                                UseSecurityExclusions = GetColumnValue(columns, 28),
-                                Cash = GetColumnValue(columns, 29),
-                                AusShares = GetColumnValue(columns, 30),
-                                InternationalShares = GetColumnValue(columns, 31),
-                                ManagedFund = GetColumnValue(columns, 32),
-                                ListedProperty = GetColumnValue(columns, 33),
-                                DirectProperty = GetColumnValue(columns, 34),
-                                AustralianFI = GetColumnValue(columns, 35),
-                                InternationalFI = GetColumnValue(columns, 36),
-                                TermDeposits = GetColumnValue(columns, 37),
-                                BankBills = GetColumnValue(columns, 38),
-                                Options = GetColumnValue(columns, 39),
-                                Shorts = GetColumnValue(columns, 40),
-                                Other = GetColumnValue(columns, 41),
-                                Loans = GetColumnValue(columns, 42),
-                                TypeASXListed = GetColumnValue(columns, 43),
-                                TypeUnlisted = GetColumnValue(columns, 44),
-                                TypePersonal = GetColumnValue(columns, 45),
-                                TypeService = GetColumnValue(columns, 46),
-                                TypeOch = GetColumnValue(columns, 47),
-                                TypeUnknown = GetColumnValue(columns, 48),
-                                TypeWorldLink = GetColumnValue(columns, 49),
-                                ManagedFundAsAsset = GetColumnValue(columns, 50),
-                                DateCreated = GetColumnValue(columns, 51),
+                                UseSecurityExclusions = GetBoolColumnValue(columns, 28),
+                                Cash = GetBoolColumnValue(columns, 29),
+                                AusShares = GetBoolColumnValue(columns, 30),
+                                InternationalShares = GetBoolColumnValue(columns, 31),
+                                ManagedFund = GetBoolColumnValue(columns, 32),
+                                ListedProperty = GetBoolColumnValue(columns, 33),
+                                DirectProperty = GetBoolColumnValue(columns, 34),
+                                AustralianFI = GetBoolColumnValue(columns, 35),
+                                InternationalFI = GetBoolColumnValue(columns, 36),
+                                TermDeposits = GetBoolColumnValue(columns, 37),
+                                BankBills = GetBoolColumnValue(columns, 38),
+                                Options = GetBoolColumnValue(columns, 39),
+                                Shorts = GetBoolColumnValue(columns, 40),
+                                Other = GetBoolColumnValue(columns, 41),
+                                Loans = GetBoolColumnValue(columns, 42),
+                                TypeASXListed = GetBoolColumnValue(columns, 43),
+                                TypeUnlisted = GetBoolColumnValue(columns, 44),
+                                TypePersonal = GetBoolColumnValue(columns, 45),
+                                TypeService = GetBoolColumnValue(columns, 46),
+                                TypeOch = GetBoolColumnValue(columns, 47),
+                                TypeUnknown = GetBoolColumnValue(columns, 48),
+                                TypeWorldLink = GetBoolColumnValue(columns, 49),
+                                ManagedFundAsAsset = GetBoolColumnValue(columns, 50),
+                                DateCreated = GetDateTimeColumnValue(columns, 51),
                                 CreatedBy = GetColumnValue(columns, 52),
-                                IncludeTDAccrInt = GetColumnValue(columns, 53),
-                                IncludeBillAccrInt = GetColumnValue(columns, 54),
-                                FamilyGroupAggregation = GetColumnValue(columns, 55),
+                                IncludeTDAccrInt = GetBoolColumnValue(columns, 53),
+                                IncludeBillAccrInt = GetBoolColumnValue(columns, 54),
+                                FamilyGroupAggregation = GetBoolColumnValue(columns, 55),
                                 OperatorServiceId = GetColumnValue(columns, 56),
                                 OriginatingServiceId = GetColumnValue(columns, 57)
                             };
@@ -484,17 +484,17 @@ namespace MVCReturnExcelPOC.Controllers
                                 FeeDescription = GetColumnValue(columns, 4),
                                 HoldingsToChargeOn = GetColumnValue(columns, 5),
                                 ClassesSelected = GetColumnValue(columns, 6),
-                                BalanceUsedForCalculation = GetColumnValue(columns, 7),
-                                InvoiceAmount = GetColumnValue(columns, 8),
-                                GST = GetColumnValue(columns, 9),
-                                TotalAmount = GetColumnValue(columns, 10),
+                                BalanceUsedForCalculation = GetDecimalColumnValue(columns, 7),
+                                InvoiceAmount = GetDecimalColumnValue(columns, 8),
+                                GST = GetDecimalColumnValue(columns, 9),
+                                TotalAmount = GetDecimalColumnValue(columns, 10),
                                 PaymentMethod = GetColumnValue(columns, 11),
                                 Adviser = GetColumnValue(columns, 12),
                                 Team = GetColumnValue(columns, 13),
                                 InvoiceNbr = GetColumnValue(columns, 14),
                                 PortfolioCode = GetColumnValue(columns, 15),
                                 PortfolioName = GetColumnValue(columns, 16),
-                                InvoiceDate = GetColumnValue(columns, 17)
+                                InvoiceDate = GetDateTimeColumnValue(columns, 17)
                             };
                             invoicesList.Add(invoice);
                         }
@@ -646,6 +646,51 @@ namespace MVCReturnExcelPOC.Controllers
         private string GetColumnValue(List<string> columns, int index)
         {
             return index < columns.Count ? columns[index] : "";
+        }
+
+        private bool GetBoolColumnValue(List<string> columns, int index)
+        {
+            var value = GetColumnValue(columns, index);
+            return value.Equals("Y", StringComparison.OrdinalIgnoreCase);
+        }
+
+        private decimal GetDecimalColumnValue(List<string> columns, int index)
+        {
+            var value = GetColumnValue(columns, index);
+            if (string.IsNullOrWhiteSpace(value))
+                return 0m;
+            
+            // Remove any commas from the value
+            value = value.Replace(",", "");
+            
+            decimal result;
+            if (decimal.TryParse(value, out result))
+                return result;
+            
+            return 0m;
+        }
+
+        private DateTime GetDateTimeColumnValue(List<string> columns, int index)
+        {
+            var value = GetColumnValue(columns, index);
+            if (string.IsNullOrWhiteSpace(value))
+                return DateTime.MinValue;
+            
+            DateTime result;
+            
+            // Try parsing the date in YYYYMMDD format first
+            if (value.Length == 8 && DateTime.TryParseExact(value, "yyyyMMdd", 
+                System.Globalization.CultureInfo.InvariantCulture, 
+                System.Globalization.DateTimeStyles.None, out result))
+            {
+                return result;
+            }
+            
+            // Try standard DateTime parsing
+            if (DateTime.TryParse(value, out result))
+                return result;
+            
+            return DateTime.MinValue;
         }
 
         #endregion
