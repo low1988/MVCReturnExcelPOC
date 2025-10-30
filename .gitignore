@@ -39,7 +39,6 @@ TestResults/
 
 # IIS Express
 *.vs/
-*.config
 *.db
 iisexpress/
 
